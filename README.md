@@ -1,6 +1,21 @@
-# AquaSentinel
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0077B6,50:00B4D8,100:90E0EF&height=190&section=header&text=AquaSentinel&fontSize=48&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Smart%20IoT%20Water-Level%20Monitoring&descAlignY=60&descSize=18" width="100%" alt="AquaSentinel animated wave banner" />
+
+<a href="https://github.com/GokulMugala/AquaSentinel">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1100&color=00A6C8&center=true&vCenter=true&width=720&lines=Measure+water-level+distance+with+ultrasonic+sensing;Send+readings+to+ThingSpeak+over+Wi-Fi;Build+towards+smarter+flood+monitoring" alt="Animated AquaSentinel project tagline" />
+</a>
+
+<p>
+  <img src="https://img.shields.io/badge/Platform-ESP8266-0077B6?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP8266" />
+  <img src="https://img.shields.io/badge/Firmware-Arduino%20C%2B%2B-00979D?style=for-the-badge&logo=arduino&logoColor=white" alt="Arduino" />
+  <img src="https://img.shields.io/badge/Cloud-ThingSpeak-orange?style=for-the-badge" alt="ThingSpeak" />
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
+</p>
 
 ### IoT-Based Real-Time Water-Level Monitoring and Flood Detection Prototype
+
+</div>
 
 [![Platform](https://img.shields.io/badge/platform-ESP8266-blue)](https://www.espressif.com/en/products/socs/esp8266)
 [![IDE](https://img.shields.io/badge/IDE-Arduino-00979D)](https://www.arduino.cc/en/software)
@@ -70,22 +85,27 @@ The pin assignments used by the sketch are:
 
 ## System architecture
 
-```text
-Water surface
-     |
-     v
-HC-SR04 ultrasonic sensor
-     |
-     v
-NodeMCU ESP8266
-     |
-     | Wi-Fi
-     v
-ThingSpeak cloud (Field 1: distance in cm)
-     |
-     v
-ThingSpeak dashboard
+<div align="center">
+
+```mermaid
+flowchart TD
+    A["🌊 Water surface"] --> B["📡 HC-SR04 ultrasonic sensor"]
+    B --> C["⚙️ NodeMCU ESP8266"]
+    C -->|"Wi-Fi connection"| D[("☁️ ThingSpeak Cloud")]
+    D -->|"Field 1: distance (cm)"| E["📊 ThingSpeak Dashboard"]
+    E --> F["👀 Remote monitoring"]
+
+    style A fill:#dff6ff,stroke:#0096c7,color:#023047
+    style B fill:#caf0f8,stroke:#0096c7,color:#023047
+    style C fill:#ade8f4,stroke:#0077b6,color:#023047
+    style D fill:#e0fbfc,stroke:#00b4d8,color:#023047
+    style E fill:#caf0f8,stroke:#0096c7,color:#023047
+    style F fill:#d8f3dc,stroke:#40916c,color:#1b4332
 ```
+
+</div>
+
+> **Data flow:** The current firmware publishes sensor-to-water distance in centimetres. It does not yet calculate calibrated water height or issue flood alerts.
 
 ## Getting started
 
@@ -200,7 +220,7 @@ For bug reports, include the board model, sensor setup, Arduino/ESP8266 core ver
 
 ## License
 
-No open-source license has been selected for this repository yet. Until a license is added, normal copyright restrictions apply. The repository owner should choose and add a license (for example, MIT or Apache-2.0) before inviting reuse under open-source terms.
+This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for the full license text.
 
 ## Author
 
