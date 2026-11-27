@@ -83,29 +83,31 @@ The pin assignments used by the sketch are:
 
 **Electrical safety:** ESP8266 GPIO pins are 3.3 V tolerant and must not receive the HC-SR04's possible 5 V ECHO signal directly. Use a correctly sized voltage divider or a logic-level shifter. Confirm the pinout and supply requirements for your exact hardware.
 
-## System architecture
+## How AquaSentinel works
 
 <div align="center">
 
 ```mermaid
-flowchart TD
-    A["🌊 Water surface"] --> B["📡 HC-SR04 ultrasonic sensor"]
-    B --> C["⚙️ NodeMCU ESP8266"]
-    C -->|"Wi-Fi connection"| D[("☁️ ThingSpeak Cloud")]
-    D -->|"Field 1: distance (cm)"| E["📊 ThingSpeak Dashboard"]
-    E --> F["👀 Remote monitoring"]
+flowchart LR
+    A(["01 · SENSE<br/>HC-SR04 reads<br/>surface distance"])
+    B(["02 · PROCESS<br/>NodeMCU ESP8266<br/>measures the echo"])
+    C(["03 · SEND<br/>Wi-Fi publishes<br/>the reading"])
+    D(["04 · OBSERVE<br/>ThingSpeak plots<br/>distance in cm"])
 
-    style A fill:#dff6ff,stroke:#0096c7,color:#023047
-    style B fill:#caf0f8,stroke:#0096c7,color:#023047
-    style C fill:#ade8f4,stroke:#0077b6,color:#023047
-    style D fill:#e0fbfc,stroke:#00b4d8,color:#023047
-    style E fill:#caf0f8,stroke:#0096c7,color:#023047
-    style F fill:#d8f3dc,stroke:#40916c,color:#1b4332
+    A --> B --> C --> D
+    D -. "next reading · repeat" .-> A
+
+    classDef stage fill:#f4fbfd,stroke:#168aad,stroke-width:1.5px,color:#12343b
+    class A,B,C,D stage
+    linkStyle 0,1,2 stroke:#168aad,stroke-width:2px
+    linkStyle 3 stroke:#52b6a8,stroke-width:1.5px,stroke-dasharray:5 5
 ```
 
 </div>
 
-> **Data flow:** The current firmware publishes sensor-to-water distance in centimetres. It does not yet calculate calibrated water height or issue flood alerts.
+The cycle keeps running: the sensor takes another reading, the ESP8266 sends it over Wi-Fi, and the latest measurement appears on the ThingSpeak dashboard.
+
+**Current data:** distance from the sensor to the water surface, in centimetres. Calibrated water height, flood thresholds, and alerts are not implemented yet.
 
 ## Getting started
 
